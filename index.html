@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup PQRS – Derek</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;font-size:14px}
+a{color:inherit;text-decoration:none}
+.util{background:#000;color:#fff;font-size:12px;display:flex;justify-content:flex-end;gap:24px;padding:8px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid #e5e5e5}
+.logo{font-size:28px;font-weight:800;letter-spacing:6px}
+nav{display:flex;gap:24px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.icons{display:flex;gap:18px;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:2px;text-align:center}
+.sub{text-align:center;color:#666;margin:8px 0 28px;line-height:1.5}
+.prog{display:flex;gap:6px;margin-bottom:8px}
+.prog div{flex:1;height:4px;background:#e5e5e5}
+.prog div.on{background:#000}
+.plabel{font-size:12px;color:#666;margin-bottom:24px;text-align:right}
+.step{display:none}
+.step.on{display:block}
+h2{font-size:16px;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1px solid #ccc;padding:18px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:#000}
+.opt b{display:block;margin-bottom:4px}
+.opt span{color:#666;font-size:12px}
+.opt.main{grid-column:1/-1;background:#000;color:#fff;border-color:#000;text-align:center}
+.opt.main span{color:#bbb}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.row .f{margin-bottom:0}
+label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+label .req{color:#c00}
+input,select,textarea{border:1px solid #bbb;padding:11px 12px;font:inherit;width:100%;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#000}
+textarea{min-height:110px;resize:vertical}
+.err{border-color:#c00!important;background:#fff6f6}
+.emsg{color:#c00;font-size:12px;display:none}
+.emsg.on{display:block}
+.hint{font-size:12px;color:#777}
+.block{background:#fff3f3;border:1px solid #e5a3a3;color:#8a1c1c;padding:12px 14px;font-size:13px;margin-bottom:14px;display:none;line-height:1.5}
+.block.on{display:block}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{font-weight:400;text-transform:none;letter-spacing:0;font-size:13px;border:1px solid #bbb;padding:9px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.radios input{width:auto}
+.hide{display:none}
+.btns{display:flex;justify-content:space-between;margin-top:26px}
+.btn{background:#000;color:#fff;border:none;padding:13px 34px;font-size:13px;text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+.btn.sec{background:#fff;color:#000;border:1px solid #000}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0}
+.check input{width:auto;margin-top:2px}
+.captcha{border:1px solid #bbb;padding:14px;display:flex;align-items:center;gap:10px;width:300px;background:#fafafa;font-size:13px}
+.captcha input{width:auto}
+.ok{text-align:center;padding:30px 0}
+.ok .tk{font-size:28px;font-weight:800;letter-spacing:2px;margin:14px 0}
+.sum{text-align:left;border:1px solid #e5e5e5;padding:16px;margin-top:20px;font-size:13px;line-height:1.8}
+.sum b{display:inline-block;width:170px}
+footer{background:#000;color:#fff;padding:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:12px;line-height:2}
+footer h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+footer a{color:#ccc}
+footer a.hl{color:#fff;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="util"><a href="#">Devoluciones</a><a href="#">Encuentra una tienda</a><a href="#">Rastrear pedido</a></div>
+<header>
+  <div class="logo">DEREK</div>
+  <nav><a href="#">Nuevo</a><a href="#">Ropa</a><a href="#">Jeans</a><a href="#">Accesorios</a><a href="#">Sale</a></nav>
+  <div class="icons"><span>Buscar</span><span>Cuenta</span><span>Bolsa (0)</span></div>
+</header>
+
+<main>
+<h1>Radica tu PQRS</h1>
+<p class="sub">Te responderemos en máximo 15 días hábiles conforme a la Ley 1480 de 2011 y el Decreto 1074 de 2015.</p>
+
+<div class="prog" id="prog"><div></div><div></div><div></div><div></div><div></div></div>
+<div class="plabel" id="plabel"></div>
+
+<!-- PASO 0 -->
+<section class="step" data-s="0">
+  <h2>¿Qué necesitas?</h2>
+  <div class="opts">
+    <a class="opt" href="#"><b>Rastrear mi pedido</b><span>Consulta dónde va tu compra</span></a>
+    <a class="opt" href="#"><b>Hacer un cambio o devolución</b><span>Cambios de talla o producto</span></a>
+    <a class="opt" href="#"><b>Consultar una PQRS radicada</b><span>Con tu número de ticket</span></a>
+    <a class="opt" href="#"><b>Preguntas frecuentes</b><span>Envíos, pagos, garantías</span></a>
+    <div class="opt main" onclick="go(1)"><b>Ninguna de las anteriores, quiero radicar una PQRS</b><span>Continuar al formulario</span></div>
+  </div>
+</section>
+
+<!-- PASO 1 -->
+<section class="step" data-s="1">
+  <h2>1 · Clasifica tu solicitud</h2>
+  <div class="f"><label>Tipo de solicitud <span class="req">*</span></label>
+    <select id="tipo" data-r><option value="">Seleccione una opción</option><option>Petición</option><option>Queja</option><option>Reclamo</option><option>Sugerencia</option><option>Felicitación</option></select>
+    <span class="emsg">Selecciona el tipo de solicitud</span></div>
+  <div class="f"><label>Motivo <span class="req">*</span></label>
+    <select id="motivo" data-r onchange="subm()"><option value="">Seleccione una opción</option>
+      <option value="garantia">Garantía o defecto del producto</option>
+      <option value="cambio">Cambio de talla o producto</option>
+      <option value="devolucion">Devolución o derecho de retracto</option>
+      <option value="envio">Envío</option>
+      <option value="cobro">Cobro o pago</option>
+      <option value="tienda">Atención en tienda</option>
+      <option value="precio">Precio o promoción</option>
+      <option value="otro">Otro</option></select>
+    <span class="emsg">Selecciona el motivo</span></div>
+  <div class="f"><label>Submotivo <span class="req">*</span></label>
+    <select id="sub" data-r><option value="">Primero selecciona un motivo</option></select>
+    <span class="emsg">Selecciona el submotivo</span></div>
+  <div class="btns"><button class="btn sec" onclick="go(0)">Atrás</button><button class="btn" onclick="next(1)">Continuar</button></div>
+</section>
+
+<!-- PASO 2 -->
+<section class="step" data-s="2">
+  <h2>2 · Datos de la compra</h2>
+  <div class="block" id="blockMsg"><b>No puedes continuar sin el número de factura o pedido.</b><br>Lo encuentras en el correo de confirmación (compras web) o en la parte superior de tu factura (tienda física).</div>
+  <div class="f"><label>¿Dónde realizaste la compra? <span class="req">*</span></label>
+    <div class="radios" id="canalBox">
+      <label><input type="radio" name="canal" value="web" onchange="canal()">Tienda web</label>
+      <label><input type="radio" name="canal" value="fisica" onchange="canal()">Tienda física</label>
+      <label><input type="radio" name="canal" value="whatsapp" onchange="canal()">WhatsApp</label>
+    </div>
+    <span class="emsg" id="canalErr">Selecciona dónde compraste</span></div>
+  <div class="row hide" id="tiendaRow">
+    <div class="f"><label>Ciudad <span class="req">*</span></label>
+      <select id="ciudad" onchange="tiendas()"><option value="">Seleccione una ciudad</option><option>Bogotá</option><option>Bucaramanga</option><option>Medellín</option><option>Cali</option></select>
+      <span class="emsg">Selecciona la ciudad</span></div>
+    <div class="f"><label>Tienda <span class="req">*</span></label>
+      <select id="tienda"><option value="">Selecciona una ciudad primero</option></select>
+      <span class="emsg">Selecciona la tienda</span></div>
+  </div>
+  <div class="row">
+    <div class="f"><label id="docLabel">N.º de factura / pedido <span class="req" id="docReq">*</span></label>
+      <input id="doc" placeholder="Ej: FE-123456" oninput="clr(this)">
+      <span class="emsg" id="docErr">Ingresa un número válido (mínimo 6 caracteres)</span>
+      <span class="hint" id="docHint"></span></div>
+    <div class="f"><label>Fecha de compra <span class="req">*</span></label>
+      <input type="date" id="fecha" data-r2>
+      <span class="emsg">Ingresa la fecha de compra</span></div>
+  </div>
+  <div class="row hide" id="cobroRow">
+    <div class="f"><label>Medio de pago <span class="req">*</span></label>
+      <select id="pago"><option value="">Seleccione</option><option>Tarjeta crédito/débito</option><option>PSE</option><option>Efectivo</option><option>QUAC</option></select>
+      <span class="emsg">Selecciona el medio de pago</span></div>
+    <div class="f"><label>Valor de la compra <span class="req">*</span></label>
+      <input id="valor" type="number" placeholder="$">
+      <span class="emsg">Ingresa el valor</span></div>
+  </div>
+  <div class="btns"><button class="btn sec" onclick="go(1)">Atrás</button><button class="btn" onclick="next(2)">Continuar</button></div>
+</section>
+
+<!-- PASO 3 -->
+<section class="step" data-s="3">
+  <h2>3 · Cuéntanos qué pasó</h2>
+  <div id="prodBox" class="hide">
+    <div class="row">
+      <div class="f"><label>Referencia o nombre del producto <span class="req">*</span></label><input id="ref"><span class="emsg">Ingresa la referencia</span></div>
+      <div class="f"><label>Unidades afectadas <span class="req">*</span></label><input id="und" type="number" min="1"><span class="emsg">Ingresa las unidades</span></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Talla <span class="req">*</span></label><select id="talla"><option value="">Seleccione</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>28</option><option>30</option><option>32</option><option>34</option><option>36</option></select><span class="emsg">Selecciona la talla</span></div>
+      <div class="f"><label>Color <span class="req">*</span></label><input id="color"><span class="emsg">Ingresa el color</span></div>
+    </div>
+    <div class="f"><label>¿El producto ya fue usado o lavado? <span class="req">*</span></label>
+      <div class="radios"><label><input type="radio" name="usado" value="si">Sí</label><label><input type="radio" name="usado" value="no">No</label></div>
+      <span class="emsg" id="usadoErr">Selecciona una opción</span></div>
+  </div>
+  <div id="envioBox" class="hide">
+    <div class="f"><label>Número de guía <span class="req">*</span></label><input id="guia"><span class="emsg">Ingresa el número de guía</span></div>
+  </div>
+  <div class="f"><label>Descripción <span class="req">*</span></label>
+    <textarea id="desc" oninput="cnt()" placeholder="Describe con detalle lo que pasó"></textarea>
+    <span class="hint" id="cnt">0 / 50 caracteres mínimo</span>
+    <span class="emsg">La descripción debe tener mínimo 50 caracteres</span></div>
+  <div class="f"><label>Adjuntar soportes <span class="req" id="adjReq">*</span></label>
+    <input type="file" id="adj" multiple accept=".jpg,.jpeg,.png,.pdf">
+    <span class="hint" id="adjHint">JPG, PNG o PDF · máx. 5 MB c/u</span>
+    <span class="emsg" id="adjErr">Adjunta mínimo 2 fotos: la prenda completa y el defecto o etiqueta</span></div>
+  <div class="row">
+    <div class="f"><label>¿Qué solución esperas? <span class="req">*</span></label>
+      <select id="sol" data-r3><option value="">Seleccione</option><option>Cambio</option><option>Reembolso</option><option>Reparación</option><option>Solo una respuesta</option><option>Otra</option></select>
+      <span class="emsg">Selecciona una opción</span></div>
+    <div class="f"><label>¿Ya lo reportaste antes? <span class="req">*</span></label>
+      <select id="antes" onchange="document.getElementById('tkRow').classList.toggle('hide',this.value!=='si')"><option value="">Seleccione</option><option value="no">No</option><option value="si">Sí</option></select>
+      <span class="emsg">Selecciona una opción</span></div>
+  </div>
+  <div class="f hide" id="tkRow"><label>Número de ticket anterior <span class="req">*</span></label><input id="tkAnt"><span class="emsg">Ingresa el ticket anterior</span></div>
+  <div class="btns"><button class="btn sec" onclick="go(2)">Atrás</button><button class="btn" onclick="next(3)">Continuar</button></div>
+</section>
+
+<!-- PASO 4 -->
+<section class="step" data-s="4">
+  <h2>4 · Tus datos</h2>
+  <div class="row">
+    <div class="f"><label>Tipo de documento <span class="req">*</span></label><select data-r4><option value="">Seleccione una opción</option><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>NIT</option></select><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Número de documento <span class="req">*</span></label><input data-r4 id="ndoc"><span class="emsg">Requerido</span></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Nombres <span class="req">*</span></label><input data-r4 id="nom"><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Apellidos <span class="req">*</span></label><input data-r4><span class="emsg">Requerido</span></div>
+  </div>
+  <div class="f"><label>Dirección de residencia <span class="req">*</span></label><input data-r4><span class="emsg">Requerido</span></div>
+  <div class="row">
+    <div class="f"><label>Departamento <span class="req">*</span></label><select data-r4><option value="">Seleccione un departamento</option><option>Santander</option><option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option></select><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Ciudad <span class="req">*</span></label><input data-r4><span class="emsg">Requerido</span></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Correo electrónico <span class="req">*</span></label><input type="email" data-r4 id="mail"><span class="emsg">Ingresa un correo válido</span></div>
+    <div class="f"><label>Celular <span class="req">*</span></label><input data-r4 id="cel"><span class="emsg">Ingresa un celular de 10 dígitos</span></div>
+  </div>
+  <div class="f"><label>¿Por dónde prefieres la respuesta? <span class="req">*</span></label>
+    <div class="radios"><label><input type="radio" name="medio" value="Correo">Correo</label><label><input type="radio" name="medio" value="WhatsApp">WhatsApp</label><label><input type="radio" name="medio" value="Llamada">Llamada</label></div>
+    <span class="emsg" id="medioErr">Selecciona una opción</span></div>
+  <div class="check"><input type="checkbox" id="pol"><span>Acepto la política de tratamiento de datos personales publicada en la página web de Derek. <span class="req" style="color:#c00">*</span></span></div>
+  <span class="emsg" id="polErr">Debes aceptar la política</span>
+  <div class="captcha"><input type="checkbox" id="cap"> No soy un robot <span style="margin-left:auto;font-size:10px;color:#999">CAPTCHA</span></div>
+  <span class="emsg" id="capErr">Confirma el captcha</span>
+  <div class="btns"><button class="btn sec" onclick="go(3)">Atrás</button><button class="btn" onclick="next(4)">Enviar solicitud</button></div>
+</section>
+
+<!-- CONFIRMACIÓN -->
+<section class="step" data-s="5">
+  <div class="ok">
+    <h2>Tu PQRS fue radicada</h2>
+    <p style="color:#666">Guarda este número para consultar el estado de tu solicitud</p>
+    <div class="tk" id="tk"></div>
+    <p style="color:#666">Te responderemos en máximo 15 días hábiles.</p>
+    <div class="sum" id="sum"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><h4>Atención al cliente</h4>WhatsApp 3232747474<br>Línea Nacional 01 8000 423550<br>Lun–Vie 8:00 am – 6:30 pm</div>
+  <div><h4>Radicación PQRS</h4><a class="hl" href="#" onclick="go(0);scrollTo(0,0)">Registra tu PQRS</a><br><a href="#">Consulta tu PQRS</a></div>
+  <div><h4>Información</h4><a href="#">Preguntas frecuentes</a><br><a href="#">Devoluciones</a><br><a href="#">Guía de tallas</a><br><a href="#">Rastrear pedido</a></div>
+  <div><h4>Políticas</h4><a href="#">Política de cambios</a><br><a href="#">Política de garantías</a><br><a href="#">Derecho al retracto</a><br><a href="#">Tratamiento de datos</a></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const SUBS={garantia:["Costura","Tela o desgaste","Color o destiñe","Cremallera o botón","Horma","Otro"],
+cambio:["Talla","Color","Otro producto"],devolucion:["No me gustó","Derecho de retracto","Otro"],
+envio:["No ha llegado","Llegó tarde","Llegó dañado","Llegó incompleto","Producto equivocado"],
+cobro:["Doble cobro","Valor diferente","Reversión pendiente","QUAC"],
+tienda:["Trato del asesor","Tiempo de espera","No aceptaron cambio","Otro"],
+precio:["Precio diferente al publicado","Promoción no aplicada","Otro"],otro:["Otro"]};
+const TIENDAS={"Bogotá":["CC Andino","CC Unicentro","CC Gran Estación"],"Bucaramanga":["CC Cacique","CC Caracolí","CC Megamall"],"Medellín":["CC Santafé","CC Oviedo"],"Cali":["CC Chipichape","CC Unicentro Cali"]};
+const NEEDS_DOC=["garantia","cambio","devolucion","envio","cobro"];
+const NEEDS_PROD=["garantia","cambio","devolucion"];
+let cur=0;
+function go(n){cur=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+ document.querySelectorAll('#prog div').forEach((d,i)=>d.classList.toggle('on',i<=Math.min(n,4)));
+ $('plabel').textContent=n<5?`Paso ${n} de 4`:'';$('prog').style.display=n<5?'flex':'none';
+ if(n===2)setupDoc();if(n===3)setupProd();window.scrollTo(0,0);}
+function subm(){const m=$('motivo').value;$('sub').innerHTML='<option value="">Seleccione una opción</option>'+(SUBS[m]||[]).map(s=>`<option>${s}</option>`).join('');}
+function tiendas(){$('tienda').innerHTML='<option value="">Seleccione una tienda</option>'+(TIENDAS[$('ciudad').value]||[]).map(s=>`<option>${s}</option>`).join('');}
+function canal(){const c=document.querySelector('[name=canal]:checked')?.value;$('tiendaRow').classList.toggle('hide',c!=='fisica');setupDoc();}
+function setupDoc(){const c=document.querySelector('[name=canal]:checked')?.value,m=$('motivo').value;
+ const req=NEEDS_DOC.includes(m);$('docReq').style.display=req?'':'none';
+ $('docLabel').firstChild.textContent=c==='web'?'N.º de pedido ':c==='fisica'?'N.º de factura ':'N.º de factura / pedido ';
+ $('doc').placeholder=c==='web'?'Ej: 100023456':'Ej: FE-123456';
+ $('docHint').textContent=req?'Obligatorio para este motivo':'Opcional para este motivo';
+ $('cobroRow').classList.toggle('hide',m!=='cobro');}
+function setupProd(){const m=$('motivo').value;$('prodBox').classList.toggle('hide',!NEEDS_PROD.includes(m));$('envioBox').classList.toggle('hide',m!=='envio');
+ const adj=NEEDS_PROD.includes(m);$('adjReq').style.display=adj?'':'none';$('adjHint').textContent=adj?'Mínimo 2 fotos: prenda completa y defecto/etiqueta · JPG, PNG o PDF · máx. 5 MB c/u':'Opcional · JPG, PNG o PDF · máx. 5 MB c/u';}
+function cnt(){$('cnt').textContent=$('desc').value.trim().length+' / 50 caracteres mínimo';}
+function err(el,on){el.classList.toggle('err',on);const m=el.closest('.f')?.querySelector('.emsg');if(m)m.classList.toggle('on',on);return !on;}
+function clr(el){err(el,false);$('blockMsg').classList.remove('on');}
+function msg(id,on){$(id).classList.toggle('on',on);return !on;}
+function next(s){let ok=true;const v=e=>{ok=err(e,!e.value.trim())&&ok;};
+ if(s===1){['tipo','motivo','sub'].forEach(i=>v($(i)));}
+ if(s===2){const c=document.querySelector('[name=canal]:checked');ok=msg('canalErr',!c)&&ok;
+  if(c&&c.value==='fisica'){v($('ciudad'));v($('tienda'));}
+  const m=$('motivo').value,d=$('doc').value.trim();
+  if(NEEDS_DOC.includes(m)){const bad=!/^[A-Za-z0-9-]{6,}$/.test(d);err($('doc'),bad);$('blockMsg').classList.toggle('on',bad);if(bad)ok=false;}
+  v($('fecha'));if(m==='cobro'){v($('pago'));v($('valor'));}}
+ if(s===3){const m=$('motivo').value;
+  if(NEEDS_PROD.includes(m)){['ref','und','talla','color'].forEach(i=>v($(i)));ok=msg('usadoErr',!document.querySelector('[name=usado]:checked'))&&ok;
+   const n=$('adj').files.length;ok=msg('adjErr',n<2)&&ok;$('adj').classList.toggle('err',n<2);}
+  if(m==='envio')v($('guia'));
+  ok=err($('desc'),$('desc').value.trim().length<50)&&ok;v($('sol'));v($('antes'));if($('antes').value==='si')v($('tkAnt'));}
+ if(s===4){document.querySelectorAll('[data-r4]').forEach(v);
+  if($('mail').value&&!/^\S+@\S+\.\S+$/.test($('mail').value)){err($('mail'),true);ok=false;}
+  if($('cel').value&&!/^3\d{9}$/.test($('cel').value)){err($('cel'),true);ok=false;}
+  ok=msg('medioErr',!document.querySelector('[name=medio]:checked'))&&ok;
+  ok=msg('polErr',!$('pol').checked)&&ok;ok=msg('capErr',!$('cap').checked)&&ok;
+  if(ok)confirmar();return;}
+ if(ok)go(s+1);else document.querySelector('.err,.emsg.on')?.scrollIntoView({behavior:'smooth',block:'center'});}
+function confirmar(){const t='DRK-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*99999)).padStart(5,'0');$('tk').textContent=t;
+ const sel=id=>$(id).options[$(id).selectedIndex]?.text||'—';
+ $('sum').innerHTML=`<b>Tipo:</b>${sel('tipo')}<br><b>Motivo:</b>${sel('motivo')}<br><b>Submotivo:</b>${sel('sub')}<br><b>Canal:</b>${document.querySelector('[name=canal]:checked').parentElement.textContent}<br><b>Factura / pedido:</b>${$('doc').value||'—'}<br><b>Solución esperada:</b>${sel('sol')}<br><b>Respuesta por:</b>${document.querySelector('[name=medio]:checked').value}`;
+ go(5);}
+document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{e.classList.remove('err');const m=e.closest('.f')?.querySelector('.emsg');if(m)m.classList.remove('on');}));
+go(0);
+</script>
+</body>
+</html>
