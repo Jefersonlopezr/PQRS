@@ -201,17 +201,23 @@ footer a.hl{color:#fff;text-decoration:underline}
     <div class="f"><label>Número de documento <span class="req">*</span></label><input data-r4 id="ndoc"><span class="emsg">Requerido</span></div>
   </div>
   <div class="row">
-    <div class="f"><label>Nombres <span class="req">*</span></label><input data-r4 id="nom"><span class="emsg">Requerido</span></div>
-    <div class="f"><label>Apellidos <span class="req">*</span></label><input data-r4><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Primer nombre <span class="req">*</span></label><input data-r4 id="nom"><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Segundo nombre <span class="hint">(opcional)</span></label><input id="nom2"></div>
   </div>
-  <div class="f"><label>Dirección de residencia <span class="req">*</span></label><input data-r4><span class="emsg">Requerido</span></div>
   <div class="row">
-    <div class="f"><label>Departamento <span class="req">*</span></label><select data-r4><option value="">Seleccione un departamento</option><option>Santander</option><option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option></select><span class="emsg">Requerido</span></div>
-    <div class="f"><label>Ciudad <span class="req">*</span></label><input data-r4><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Primer apellido <span class="req">*</span></label><input data-r4 id="ape"><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Segundo apellido <span class="hint">(opcional)</span></label><input id="ape2"></div>
+  </div>
+  <div class="f"><label>Género <span class="req">*</span></label><select data-r4 id="gen"><option value="">Seleccione una opción</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select><span class="emsg">Requerido</span></div>
+  <div class="row">
+    <div class="f"><label>Departamento <span class="req">*</span></label><select data-r4 id="dep" onchange="ciudadesDep()"><option value="">Seleccione un departamento</option><option>Santander</option><option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option></select><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Ciudad <span class="req">*</span></label><select data-r4 id="ciu"><option value="">Seleccione un departamento primero</option></select><span class="emsg">Requerido</span></div>
   </div>
   <div class="row">
     <div class="f"><label>Correo electrónico <span class="req">*</span></label><input type="email" data-r4 id="mail"><span class="emsg">Ingresa un correo válido</span></div>
-    <div class="f"><label>Celular <span class="req">*</span></label><input data-r4 id="cel"><span class="emsg">Ingresa un celular de 10 dígitos</span></div>
+    <div class="f"><label>Confirmación de correo <span class="req">*</span></label><input type="email" data-r4 id="mail2" onpaste="return false"><span class="emsg" id="mail2Err">Los correos no coinciden</span></div>
+  </div>
+  <div class="f"><label>Celular <span class="req">*</span></label><input data-r4 id="cel"><span class="emsg">Ingresa un celular de 10 dígitos</span></div>
   </div>
   <div class="f"><label>¿Por dónde prefieres la respuesta? <span class="req">*</span></label>
     <div class="radios"><label><input type="radio" name="medio" value="Correo">Correo</label><label><input type="radio" name="medio" value="WhatsApp">WhatsApp</label><label><input type="radio" name="medio" value="Llamada">Llamada</label></div>
@@ -251,6 +257,8 @@ cobro:["Doble cobro","Valor diferente","Reversión pendiente","QUAC"],
 tienda:["Trato del asesor","Tiempo de espera","No aceptaron cambio","Otro"],
 precio:["Precio diferente al publicado","Promoción no aplicada","Otro"],otro:["Otro"]};
 const TIENDAS={"Bogotá":["CC Andino","CC Unicentro","CC Gran Estación"],"Bucaramanga":["CC Cacique","CC Caracolí","CC Megamall"],"Medellín":["CC Santafé","CC Oviedo"],"Cali":["CC Chipichape","CC Unicentro Cali"]};
+const CIUDADES={"Santander":["Bucaramanga","Floridablanca","Girón","Piedecuesta","Barrancabermeja"],"Cundinamarca":["Bogotá","Soacha","Chía","Zipaquirá"],"Antioquia":["Medellín","Envigado","Bello","Itagüí"],"Valle del Cauca":["Cali","Palmira","Buenaventura","Tuluá"]};
+function ciudadesDep(){const d=$('dep').value;$('ciu').innerHTML='<option value="">Seleccione una ciudad</option>'+(CIUDADES[d]||[]).map(c=>`<option>${d} - ${c}</option>`).join('');}
 const NEEDS_DOC=["garantia","cambio","devolucion","envio","cobro"];
 const NEEDS_PROD=["garantia","cambio","devolucion"];
 let cur=0;
@@ -287,6 +295,7 @@ function next(s){let ok=true;const v=e=>{ok=err(e,!e.value.trim())&&ok;};
   ok=err($('desc'),$('desc').value.trim().length<50)&&ok;v($('sol'));v($('antes'));if($('antes').value==='si')v($('tkAnt'));}
  if(s===4){document.querySelectorAll('[data-r4]').forEach(v);
   if($('mail').value&&!/^\S+@\S+\.\S+$/.test($('mail').value)){err($('mail'),true);ok=false;}
+  if($('mail2').value&&$('mail2').value.trim().toLowerCase()!==$('mail').value.trim().toLowerCase()){err($('mail2'),true);ok=false;}
   if($('cel').value&&!/^3\d{9}$/.test($('cel').value)){err($('cel'),true);ok=false;}
   ok=msg('medioErr',!document.querySelector('[name=medio]:checked'))&&ok;
   ok=msg('polErr',!$('pol').checked)&&ok;ok=msg('capErr',!$('cap').checked)&&ok;
@@ -294,7 +303,7 @@ function next(s){let ok=true;const v=e=>{ok=err(e,!e.value.trim())&&ok;};
  if(ok)go(s+1);else document.querySelector('.err,.emsg.on')?.scrollIntoView({behavior:'smooth',block:'center'});}
 function confirmar(){const t='DRK-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*99999)).padStart(5,'0');$('tk').textContent=t;
  const sel=id=>$(id).options[$(id).selectedIndex]?.text||'—';
- $('sum').innerHTML=`<b>Tipo:</b>${sel('tipo')}<br><b>Motivo:</b>${sel('motivo')}<br><b>Submotivo:</b>${sel('sub')}<br><b>Canal:</b>${document.querySelector('[name=canal]:checked').parentElement.textContent}<br><b>Factura / pedido:</b>${$('doc').value||'—'}<br><b>Solución esperada:</b>${sel('sol')}<br><b>Respuesta por:</b>${document.querySelector('[name=medio]:checked').value}`;
+ $('sum').innerHTML=`<b>Nombre:</b>${[$('nom').value,$('nom2').value,$('ape').value,$('ape2').value].filter(Boolean).join(' ')}<br><b>Ciudad:</b>${$('ciu').value}<br><b>Tipo:</b>${sel('tipo')}<br><b>Motivo:</b>${sel('motivo')}<br><b>Submotivo:</b>${sel('sub')}<br><b>Canal:</b>${document.querySelector('[name=canal]:checked').parentElement.textContent}<br><b>Factura / pedido:</b>${$('doc').value||'—'}<br><b>Solución esperada:</b>${sel('sol')}<br><b>Respuesta por:</b>${document.querySelector('[name=medio]:checked').value}`;
  go(5);}
 document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{e.classList.remove('err');const m=e.closest('.f')?.querySelector('.emsg');if(m)m.classList.remove('on');}));
 go(0);
