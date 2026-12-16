@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mockup PQRS – Derek</title>
+<title>Radica tu PQRS – Derek</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;font-size:14px}
@@ -35,9 +35,11 @@ h2{font-size:16px;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px
 .row .f{margin-bottom:0}
 label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 label .req{color:#c00}
+label .op{color:#888;font-weight:400;text-transform:none}
 input,select,textarea{border:1px solid #bbb;padding:11px 12px;font:inherit;width:100%;background:#fff}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#000}
 textarea{min-height:110px;resize:vertical}
+.tel{display:grid;grid-template-columns:190px 1fr;gap:8px}
 .err{border-color:#c00!important;background:#fff6f6}
 .emsg{color:#c00;font-size:12px;display:none}
 .emsg.on{display:block}
@@ -53,7 +55,7 @@ textarea{min-height:110px;resize:vertical}
 .btn.sec{background:#fff;color:#000;border:1px solid #000}
 .check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0}
 .check input{width:auto;margin-top:2px}
-.captcha{border:1px solid #bbb;padding:14px;display:flex;align-items:center;gap:10px;width:300px;background:#fafafa;font-size:13px}
+.captcha{border:1px solid #bbb;padding:14px;display:flex;align-items:center;gap:10px;width:300px;background:#fafafa;font-size:13px;margin-top:12px}
 .captcha input{width:auto}
 .ok{text-align:center;padding:30px 0}
 .ok .tk{font-size:28px;font-weight:800;letter-spacing:2px;margin:14px 0}
@@ -80,7 +82,7 @@ footer a.hl{color:#fff;text-decoration:underline}
 <div class="prog" id="prog"><div></div><div></div><div></div><div></div><div></div></div>
 <div class="plabel" id="plabel"></div>
 
-<!-- PASO 0 -->
+<!-- PASO 0: FILTRO -->
 <section class="step" data-s="0">
   <h2>¿Qué necesitas?</h2>
   <div class="opts">
@@ -92,14 +94,49 @@ footer a.hl{color:#fff;text-decoration:underline}
   </div>
 </section>
 
-<!-- PASO 1 -->
+<!-- PASO 1: DATOS PERSONALES -->
 <section class="step" data-s="1">
-  <h2>1 · Clasifica tu solicitud</h2>
+  <h2>1 · Tus datos</h2>
+  <div class="row">
+    <div class="f"><label>Tipo de documento <span class="req">*</span></label><select data-r1><option value="">Seleccione una opción</option><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>NIT</option></select><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Número de documento <span class="req">*</span></label><input data-r1 id="ndoc"><span class="emsg">Requerido</span></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Primer nombre <span class="req">*</span></label><input data-r1 id="nom"><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Segundo nombre <span class="op">(opcional)</span></label><input id="nom2"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Primer apellido <span class="req">*</span></label><input data-r1 id="ape"><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Segundo apellido <span class="op">(opcional)</span></label><input id="ape2"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Género <span class="req">*</span></label><select data-r1 id="gen"><option value="">Seleccione una opción</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select><span class="emsg">Requerido</span></div>
+    <div class="f"><label>Departamento - Ciudad <span class="req">*</span></label><select data-r1 id="ciu"><option value="">Seleccione una opción</option></select><span class="emsg">Requerido</span></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Correo electrónico <span class="req">*</span></label><input type="email" data-r1 id="mail"><span class="emsg">Ingresa un correo válido</span></div>
+    <div class="f"><label>Confirmación de correo <span class="req">*</span></label><input type="email" data-r1 id="mail2" onpaste="return false"><span class="emsg">Los correos no coinciden</span></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>Celular <span class="req">*</span></label>
+      <div class="tel">
+        <select id="ind"><option value="">Indicativo</option><option value="+93">Afganistán (+93)</option><option value="+49">Alemania (+49)</option><option value="+376">Andorra (+376)</option><option value="+54">Argentina (+54)</option><option value="+61">Australia (+61)</option><option value="+43">Austria (+43)</option><option value="+32">Bélgica (+32)</option><option value="+591">Bolivia (+591)</option><option value="+55">Brasil (+55)</option><option value="+1">Canadá (+1)</option><option value="+56">Chile (+56)</option><option value="+86">China (+86)</option><option value="+57">Colombia (+57)</option><option value="+82">Corea del Sur (+82)</option><option value="+506">Costa Rica (+506)</option><option value="+53">Cuba (+53)</option><option value="+45">Dinamarca (+45)</option><option value="+593">Ecuador (+593)</option><option value="+20">Egipto (+20)</option><option value="+503">El Salvador (+503)</option><option value="+971">Emiratos Árabes Unidos (+971)</option><option value="+34">España (+34)</option><option value="+1">Estados Unidos (+1)</option><option value="+63">Filipinas (+63)</option><option value="+358">Finlandia (+358)</option><option value="+33">Francia (+33)</option><option value="+30">Grecia (+30)</option><option value="+502">Guatemala (+502)</option><option value="+509">Haití (+509)</option><option value="+504">Honduras (+504)</option><option value="+91">India (+91)</option><option value="+353">Irlanda (+353)</option><option value="+972">Israel (+972)</option><option value="+39">Italia (+39)</option><option value="+1">Jamaica (+1)</option><option value="+81">Japón (+81)</option><option value="+52">México (+52)</option><option value="+505">Nicaragua (+505)</option><option value="+47">Noruega (+47)</option><option value="+64">Nueva Zelanda (+64)</option><option value="+31">Países Bajos (+31)</option><option value="+507">Panamá (+507)</option><option value="+595">Paraguay (+595)</option><option value="+51">Perú (+51)</option><option value="+48">Polonia (+48)</option><option value="+351">Portugal (+351)</option><option value="+1">Puerto Rico (+1)</option><option value="+44">Reino Unido (+44)</option><option value="+1">República Dominicana (+1)</option><option value="+7">Rusia (+7)</option><option value="+46">Suecia (+46)</option><option value="+41">Suiza (+41)</option><option value="+1">Trinidad y Tobago (+1)</option><option value="+90">Turquía (+90)</option><option value="+598">Uruguay (+598)</option><option value="+58">Venezuela (+58)</option></select>
+        <input id="cel" inputmode="numeric">
+      </div>
+      <span class="emsg" id="celErr">Selecciona el indicativo e ingresa un celular válido</span></div>
+    <div class="f"><label>Confirmación de celular <span class="req">*</span></label><input id="cel2" inputmode="numeric" onpaste="return false"><span class="emsg" id="cel2Err">Los números no coinciden</span></div>
+  </div>
+  <div class="btns"><button class="btn sec" onclick="go(0)">Atrás</button><button class="btn" onclick="next(1)">Continuar</button></div>
+</section>
+
+<!-- PASO 2: CLASIFICACIÓN -->
+<section class="step" data-s="2">
+  <h2>2 · Clasifica tu solicitud</h2>
   <div class="f"><label>Tipo de solicitud <span class="req">*</span></label>
-    <select id="tipo" data-r><option value="">Seleccione una opción</option><option>Petición</option><option>Queja</option><option>Reclamo</option><option>Sugerencia</option><option>Felicitación</option></select>
+    <select id="tipo"><option value="">Seleccione una opción</option><option>Petición</option><option>Queja</option><option>Reclamo</option><option>Sugerencia</option><option>Felicitación</option></select>
     <span class="emsg">Selecciona el tipo de solicitud</span></div>
   <div class="f"><label>Motivo <span class="req">*</span></label>
-    <select id="motivo" data-r onchange="subm()"><option value="">Seleccione una opción</option>
+    <select id="motivo" onchange="subm()"><option value="">Seleccione una opción</option>
       <option value="garantia">Garantía o defecto del producto</option>
       <option value="cambio">Cambio de talla o producto</option>
       <option value="devolucion">Devolución o derecho de retracto</option>
@@ -110,17 +147,17 @@ footer a.hl{color:#fff;text-decoration:underline}
       <option value="otro">Otro</option></select>
     <span class="emsg">Selecciona el motivo</span></div>
   <div class="f"><label>Submotivo <span class="req">*</span></label>
-    <select id="sub" data-r><option value="">Primero selecciona un motivo</option></select>
+    <select id="sub"><option value="">Primero selecciona un motivo</option></select>
     <span class="emsg">Selecciona el submotivo</span></div>
-  <div class="btns"><button class="btn sec" onclick="go(0)">Atrás</button><button class="btn" onclick="next(1)">Continuar</button></div>
+  <div class="btns"><button class="btn sec" onclick="go(1)">Atrás</button><button class="btn" onclick="next(2)">Continuar</button></div>
 </section>
 
-<!-- PASO 2 -->
-<section class="step" data-s="2">
-  <h2>2 · Datos de la compra</h2>
+<!-- PASO 3: COMPRA -->
+<section class="step" data-s="3">
+  <h2>3 · Datos de la compra</h2>
   <div class="block" id="blockMsg"><b>No puedes continuar sin el número de factura o pedido.</b><br>Lo encuentras en el correo de confirmación (compras web) o en la parte superior de tu factura (tienda física).</div>
   <div class="f"><label>¿Dónde realizaste la compra? <span class="req">*</span></label>
-    <div class="radios" id="canalBox">
+    <div class="radios">
       <label><input type="radio" name="canal" value="web" onchange="canal()">Tienda web</label>
       <label><input type="radio" name="canal" value="fisica" onchange="canal()">Tienda física</label>
       <label><input type="radio" name="canal" value="whatsapp" onchange="canal()">WhatsApp</label>
@@ -136,11 +173,11 @@ footer a.hl{color:#fff;text-decoration:underline}
   </div>
   <div class="row">
     <div class="f"><label id="docLabel">N.º de factura / pedido <span class="req" id="docReq">*</span></label>
-      <input id="doc" placeholder="Ej: FE-123456" oninput="clr(this)">
-      <span class="emsg" id="docErr">Ingresa un número válido (mínimo 6 caracteres)</span>
+      <input id="doc" placeholder="Ej: FE-123456">
+      <span class="emsg">Ingresa un número válido (mínimo 6 caracteres)</span>
       <span class="hint" id="docHint"></span></div>
     <div class="f"><label>Fecha de compra <span class="req">*</span></label>
-      <input type="date" id="fecha" data-r2>
+      <input type="date" id="fecha">
       <span class="emsg">Ingresa la fecha de compra</span></div>
   </div>
   <div class="row hide" id="cobroRow">
@@ -151,12 +188,12 @@ footer a.hl{color:#fff;text-decoration:underline}
       <input id="valor" type="number" placeholder="$">
       <span class="emsg">Ingresa el valor</span></div>
   </div>
-  <div class="btns"><button class="btn sec" onclick="go(1)">Atrás</button><button class="btn" onclick="next(2)">Continuar</button></div>
+  <div class="btns"><button class="btn sec" onclick="go(2)">Atrás</button><button class="btn" onclick="next(3)">Continuar</button></div>
 </section>
 
-<!-- PASO 3 -->
-<section class="step" data-s="3">
-  <h2>3 · Cuéntanos qué pasó</h2>
+<!-- PASO 4: QUÉ PASÓ + ENVÍO -->
+<section class="step" data-s="4">
+  <h2>4 · Cuéntanos qué pasó</h2>
   <div id="prodBox" class="hide">
     <div class="row">
       <div class="f"><label>Referencia o nombre del producto <span class="req">*</span></label><input id="ref"><span class="emsg">Ingresa la referencia</span></div>
@@ -177,52 +214,20 @@ footer a.hl{color:#fff;text-decoration:underline}
     <textarea id="desc" oninput="cnt()" placeholder="Describe con detalle lo que pasó"></textarea>
     <span class="hint" id="cnt">0 / 50 caracteres mínimo</span>
     <span class="emsg">La descripción debe tener mínimo 50 caracteres</span></div>
-  <div class="f"><label>Adjuntar soportes <span class="req" id="adjReq">*</span></label>
-    <input type="file" id="adj" multiple accept=".jpg,.jpeg,.png,.pdf">
-    <span class="hint" id="adjHint">JPG, PNG o PDF · máx. 5 MB c/u</span>
-    <span class="emsg" id="adjErr">Adjunta mínimo 2 fotos: la prenda completa y el defecto o etiqueta</span></div>
+  <div class="f"><label>Adjuntar soportes <span class="op">(opcional)</span></label>
+    <input type="file" id="adj" multiple accept=".jpg,.jpeg,.png,.pdf" onchange="chkAdj()">
+    <span class="hint">JPG, JPEG, PNG o PDF · peso máximo 5 MB por archivo</span>
+    <span class="emsg" id="adjErr"></span></div>
   <div class="row">
     <div class="f"><label>¿Qué solución esperas? <span class="req">*</span></label>
-      <select id="sol" data-r3><option value="">Seleccione</option><option>Cambio</option><option>Reembolso</option><option>Reparación</option><option>Solo una respuesta</option><option>Otra</option></select>
+      <select id="sol"><option value="">Seleccione</option><option>Cambio</option><option>Reembolso</option><option>Reparación</option><option>Solo una respuesta</option><option>Otra</option></select>
       <span class="emsg">Selecciona una opción</span></div>
     <div class="f"><label>¿Ya lo reportaste antes? <span class="req">*</span></label>
-      <select id="antes" onchange="document.getElementById('tkRow').classList.toggle('hide',this.value!=='si')"><option value="">Seleccione</option><option value="no">No</option><option value="si">Sí</option></select>
+      <select id="antes" onchange="$('tkRow').classList.toggle('hide',this.value!=='si')"><option value="">Seleccione</option><option value="no">No</option><option value="si">Sí</option></select>
       <span class="emsg">Selecciona una opción</span></div>
   </div>
   <div class="f hide" id="tkRow"><label>Número de ticket anterior <span class="req">*</span></label><input id="tkAnt"><span class="emsg">Ingresa el ticket anterior</span></div>
-  <div class="btns"><button class="btn sec" onclick="go(2)">Atrás</button><button class="btn" onclick="next(3)">Continuar</button></div>
-</section>
-
-<!-- PASO 4 -->
-<section class="step" data-s="4">
-  <h2>4 · Tus datos</h2>
-  <div class="row">
-    <div class="f"><label>Tipo de documento <span class="req">*</span></label><select data-r4><option value="">Seleccione una opción</option><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>NIT</option></select><span class="emsg">Requerido</span></div>
-    <div class="f"><label>Número de documento <span class="req">*</span></label><input data-r4 id="ndoc"><span class="emsg">Requerido</span></div>
-  </div>
-  <div class="row">
-    <div class="f"><label>Primer nombre <span class="req">*</span></label><input data-r4 id="nom"><span class="emsg">Requerido</span></div>
-    <div class="f"><label>Segundo nombre <span class="hint">(opcional)</span></label><input id="nom2"></div>
-  </div>
-  <div class="row">
-    <div class="f"><label>Primer apellido <span class="req">*</span></label><input data-r4 id="ape"><span class="emsg">Requerido</span></div>
-    <div class="f"><label>Segundo apellido <span class="hint">(opcional)</span></label><input id="ape2"></div>
-  </div>
-  <div class="f"><label>Género <span class="req">*</span></label><select data-r4 id="gen"><option value="">Seleccione una opción</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select><span class="emsg">Requerido</span></div>
-  <div class="row">
-    <div class="f"><label>Departamento <span class="req">*</span></label><select data-r4 id="dep" onchange="ciudadesDep()"><option value="">Seleccione un departamento</option><option>Santander</option><option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option></select><span class="emsg">Requerido</span></div>
-    <div class="f"><label>Ciudad <span class="req">*</span></label><select data-r4 id="ciu"><option value="">Seleccione un departamento primero</option></select><span class="emsg">Requerido</span></div>
-  </div>
-  <div class="row">
-    <div class="f"><label>Correo electrónico <span class="req">*</span></label><input type="email" data-r4 id="mail"><span class="emsg">Ingresa un correo válido</span></div>
-    <div class="f"><label>Confirmación de correo <span class="req">*</span></label><input type="email" data-r4 id="mail2" onpaste="return false"><span class="emsg" id="mail2Err">Los correos no coinciden</span></div>
-  </div>
-  <div class="f"><label>Celular <span class="req">*</span></label><input data-r4 id="cel"><span class="emsg">Ingresa un celular de 10 dígitos</span></div>
-  </div>
-  <div class="f"><label>¿Por dónde prefieres la respuesta? <span class="req">*</span></label>
-    <div class="radios"><label><input type="radio" name="medio" value="Correo">Correo</label><label><input type="radio" name="medio" value="WhatsApp">WhatsApp</label><label><input type="radio" name="medio" value="Llamada">Llamada</label></div>
-    <span class="emsg" id="medioErr">Selecciona una opción</span></div>
-  <div class="check"><input type="checkbox" id="pol"><span>Acepto la política de tratamiento de datos personales publicada en la página web de Derek. <span class="req" style="color:#c00">*</span></span></div>
+  <div class="check"><input type="checkbox" id="pol"><span>Acepto la política de tratamiento de datos personales publicada en la página web de Derek. <span style="color:#c00">*</span></span></div>
   <span class="emsg" id="polErr">Debes aceptar la política</span>
   <div class="captcha"><input type="checkbox" id="cap"> No soy un robot <span style="margin-left:auto;font-size:10px;color:#999">CAPTCHA</span></div>
   <span class="emsg" id="capErr">Confirma el captcha</span>
@@ -243,13 +248,15 @@ footer a.hl{color:#fff;text-decoration:underline}
 
 <footer>
   <div><h4>Atención al cliente</h4>WhatsApp 3232747474<br>Línea Nacional 01 8000 423550<br>Lun–Vie 8:00 am – 6:30 pm</div>
-  <div><h4>Radicación PQRS</h4><a class="hl" href="#" onclick="go(0);scrollTo(0,0)">Registra tu PQRS</a><br><a href="#">Consulta tu PQRS</a></div>
+  <div><h4>Radicación PQRS</h4><a class="hl" href="#" onclick="go(0)">Registra tu PQRS</a><br><a href="#">Consulta tu PQRS</a></div>
   <div><h4>Información</h4><a href="#">Preguntas frecuentes</a><br><a href="#">Devoluciones</a><br><a href="#">Guía de tallas</a><br><a href="#">Rastrear pedido</a></div>
   <div><h4>Políticas</h4><a href="#">Política de cambios</a><br><a href="#">Política de garantías</a><br><a href="#">Derecho al retracto</a><br><a href="#">Tratamiento de datos</a></div>
 </footer>
 
 <script>
 const $=id=>document.getElementById(id);
+const DEP_CIU={"Amazonas":["El Encanto","La Chorrera","La Pedrera","La Victoria","Leticia","Miriti - Paraná","Puerto Alegria","Puerto Arica","Puerto Nariño","Puerto Santander","Tarapacá"],"Antioquia":["Abejorral","Abriaquí","Alejandría","Amaga","Amalfi","Andes","Angelopolis","Angostura","Anorí","Anza","Apartadó","Arboletes","Argelia","Armenia","Barbosa","Bello","Belmira","Betania","Betulia","Briceño","Buriticá","Caicedo","Caldas","Campamento","Caracolí","Caramanta","Carepa","Carmen de Viboral","Carolina","Caucasia","Cañasgordas","Chigorodó","Cisneros","Ciudad Bolívar","Cocorná","Concepción","Concordia","Copacabana","Cáceres","Dabeiba","Don Matias","Ebéjico","El Bagre","Entrerrios","Envigado","Fredonia","Frontino","Giraldo","Girardota","Granada","Guadalupe","Guarne","Guatape","Gómez Plata","Heliconia","Hispania","Itagui","Ituango","Jardín","Jericó","La Ceja","La Estrella","La Pintada","La Unión","Liborina","Maceo","Marinilla","Medellín","Montebello","Murindó","Mutata","Nariño","Nechí","Necoclí","Olaya","Peque","Peñol","Pueblorrico","Puerto Berrio","Puerto Nare","Puerto Triunfo","Remedios","Retiro","Rionegro","Sabanalarga","Sabaneta","Salgar","San Andrés","San Carlos","San Francisco","San Jerónimo","San José de la Montaña","San Juan de Uraba","San Luis","San Pedro","San Pedro de Uraba","San Rafael","San Roque","San Vicente","Santa Barbara","Santa Rosa de Osos","Santafé de Antioquia","Santo Domingo","Santuario","Segovia","Sonson","Sopetran","Tarazá","Tarso","Titiribí","Toledo","Turbo","Támesis","Uramita","Urrao","Valdivia","Valparaiso","Vegachí","Venecia","Vigía del Fuerte","Yalí","Yarumal","Yolombó","Yondó","Zaragoza"],"Arauca":["Arauca","Arauquita","Cravo Norte","Fortul","Puerto Rondón","Saravena","Tame"],"Atlántico":["Baranoa","Barranquilla","Campo de la Cruz","Candelaria","Galapa","Juan de Acosta","Luruaco","Malambo","Manati","Palmar de Varela","Piojó","Polonuevo","Ponedera","Puerto Colombia","Repelon","Sabanagrande","Sabanalarga","Santa Lucia","Santo Tomas","Soledad","Suan","Tubara","Usiacuri"],"Bogotá D.C.":["Bogotá D.C."],"Bolívar":["Achí","Altos del Rosario","Arenal","Arjona","Arroyohondo","Barranco de Loba","Calamar","Cantagallo","Carmen de Bolívar","Cartagena","Cicuco","Clemencia","Córdoba","El Guamo","El Peñon","Hatillo de Loba","Magangué","Mahates","Margarita","María la Baja","Mompós","Montecristo","Morales","Pinillos","Regidor","Río Viejo","San Cristobal","San Estanislao","San Fernando","San Jacinto","San Jacinto del Cauca","San Juan Nepomuceno","San Martin de Loba","San Pablo","Santa Catalina","Santa Rosa de Lima","Santa Rosa del Sur","Simití","Soplaviento","Talaigua Nuevo","Tiquisio","Turbaco","Turbana","Villanueva","Zambrano"],"Boyacá":["Almeida","Aquitania","Arcabuco","Belén","Berbeo","Betéitiva","Boavita","Boyacá","Briceño","Buenavista","Busbanzá","Caldas","Campohermoso","Cerinza","Chinavita","Chiquinquirá","Chiscas","Chita","Chitaraque","Chivatá","Chivor","Chíquiza","Ciénega","Coper","Corrales","Covarachía","Cubará","Cucaita","Cuítiva","Cómbita","Duitama","El Cocuy","El Espino","Firavitoba","Floresta","Gachantivá","Gameza","Garagoa","Guacamayas","Guateque","Guayatá","Güicán","Iza","Jenesano","Jericó","La Capilla","La Uvita","La Victoria","Labranzagrande","Macanal","Maripí","Miraflores","Mongua","Monguí","Moniquirá","Motavita","Muzo","Nobsa","Nuevo Colón","Oicatá","Otanche","Pachavita","Paipa","Pajarito","Panqueba","Pauna","Paya","Paz de Río","Pesca","Pisba","Puerto Boyacá","Páez","Quípama","Ramiriquí","Rondón","Ráquira","Saboyá","Samacá","San Eduardo","San José de Pare","San Luis de Gaceno","San Mateo","San Miguel de Sema","San Pablo Borbur","San Rosa Viterbo","Santa María","Santa Sofía","Santana","Sativanorte","Sativasur","Siachoque","Soatá","Socha","Socotá","Sogamoso","Somondoco","Sora","Soracá","Sotaquirá","Susacón","Sutamarchán","Sutatenza","Sáchica","Tasco","Tenza","Tibaná","Tibasosa","Tinjacá","Tipacoque","Toca","Togüí","Tota","Tunja","Tununguá","Turmequé","Tuta","Tutazá","Tópaga","Umbita","Ventaquemada","Villa de Leyva","Viracachá","Zetaquira"],"Caldas":["Aguadas","Anserma","Aranzazu","Belalcázar","Chinchina","Filadelfia","La Dorada","La Merced","Manizales","Manzanares","Marmato","Marquetalia","Marulanda","Neira","Norcasia","Palestina","Pensilvania","Pácora","Riosucio","Risaralda","Salamina","Samaná","San José","Supía","Victoria","Villamaria","Viterbo"],"Caquetá":["Albania","Belén de los Andaquies","Cartagena del Chairá","Currillo","El Doncello","El Paujil","Florencia","La Montañita","Milan","Morelia","Puerto Rico","San Jose del Fragua","San Vicente del Caguán","Solano","Solita","Valparaiso"],"Casanare":["Aguazul","Chameza","Hato Corozal","La Salina","Maní","Monterrey","Nunchía","Orocué","Paz de Ariporo","Pore","Recetor","Sabanalarga","San Luis de Palenque","Sácama","Tauramena","Trinidad","Támara","Villanueva","Yopal"],"Cauca":["Almaguer","Argelia","Balboa","Bolívar","Buenos Aires","Cajibío","Caldono","Caloto","Corinto","El Tambo","Florencia","Guapi","Inzá","Jambalo","La Sierra","La Vega","Lopez","Mercaderes","Miranda","Morales","Padilla","Paez","Patia","Piamonte","Piendamo","Popayán","Puerto Tejada","Purace","Rosas","San Sebastian","Santa Rosa","Santander de Quilichao","Silvia","Sotara","Suarez","Sucre","Timbio","Timbiqui","Toribio","Totoro","Villa Rica"],"Cesar":["Aguachica","Agustín Codazzi","Astrea","Becerril","Bosconia","Chimichagua","Chiriguana","Curumaní","El Copey","El Paso","Gamarra","González","La Gloria","La Jagua de Ibirico","La Paz","Manaure","Pailitas","Pelaya","Pueblo Bello","Río de Oro","San Alberto","San Diego","San Martín","Tamalameque","Valledupar"],"Chocó":["Acandí","Alto Baudó","Atrato","Bagadó","Bahía Solano","Bajo Baudó","Belén de Bajira","Bojaya","Canton de San Pablo","Carmén del Darién","Certegui","Condoto","El Carmen de Atrato","El Litoral del San Juan","Itsmina","Juradó","Lloró","Medio Atrato","Medio Baudó","Medio San Juan","Nuquí","Nóvita","Quibdó","Rio Quito","Riosucio","Río Frío","San José del Palmar","Sipí","Tadó","Unguía","Union Panamericana"],"Cundinamarca":["Agua de Dios","Albán","Anapoima","Anolaima","Apulo","Arbeláez","Beltrán","Bituima","Bojacá","Cabrera","Cachipay","Cajicá","Caparrapí","Caqueza","Carmen de Carupa","Chaguaní","Chipaque","Choachí","Chocontá","Chía","Cogua","Cota","Cucunubá","El Colegio","El Peñón","El Rosal","Facatativá","Fomeque","Fosca","Funza","Fusagasugá","Fúquene","Gachala","Gachancipá","Gacheta","Gama","Girardot","Granada","Guachetá","Guaduas","Guasca","Guataquí","Guatavita","Guayabal de Siquima","Guayabetal","Gutiérrez","Jerusalén","Junín","La Calera","La Mesa","La Palma","La Peña","La Vega","Lenguazaque","Macheta","Madrid","Manta","Medina","Mosquera","Nariño","Nemocon","Nilo","Nimaima","Nocaima","Pacho","Paime","Pandi","Paratebueno","Pasca","Puerto Salgar","Puli","Quebradanegra","Quetame","Quipile","Ricaurte","San Antonio de Tequendama","San Bernardo","San Cayetano","San Francisco","San Juan de Río Seco","Sasaima","Sesquilé","Sibaté","Silvania","Simijaca","Soacha","Sopó","Subachoque","Suesca","Supatá","Susa","Sutatausa","Tabio","Tausa","Tena","Tenjo","Tibacuy","Tibirita","Tocaima","Tocancipá","Topaipi","Ubalá","Ubaque","Ubate","Une","Venecia","Vergara","Vianí","Villagomez","Villapinzón","Villeta","Viotá","Yacopí","Zipacon","Zipaquirá","Útica"],"Córdoba":["Ayapel","Buenavista","Canalete","Cereté","Chimá","Chinú","Ciénaga de Oro","Cotorra","La Apartada","Lorica","Los Córdobas","Momil","Montelíbano","Montería","Moñitos","Planeta Rica","Pueblo Nuevo","Puerto Escondido","Puerto Libertador","Purísima","Sahagún","San Andrés Sotavento","San Antero","San Bernardo del Viento","San Carlos","San Pelayo","Tierralta","Valencia"],"Guainía":["Barranco Mina","Cacahual","Inírida","La Guadalupe","Mapiripan","Morichal","Pana Pana","Puerto Colombia","San Felipe"],"Guaviare":["Calamar","El Retorno","Miraflores","San José del Guaviare"],"Huila":["Acevedo","Agrado","Aipe","Algeciras","Altamira","Baraya","Campoalegre","Colombia","Elías","Garzón","Gigante","Guadalupe","Hobo","Iquira","Isnos","La Argentina","La Plata","Neiva","Nátaga","Oporapa","Paicol","Palermo","Palestina","Pital","Pitalito","Rivera","Saladoblanco","San Agustín","Santa María","Suaza","Tarqui","Tello","Teruel","Tesalia","Timaná","Villavieja","Yaguará"],"La Guajira":["Albania","Barrancas","Dibulla","Distraccion","El Molino","Fonseca","Hatonuevo","La Jagua del Pilar","Maicao","Manaure","Riohacha","San Juan del Cesar","Uribia","Urumita","Villanueva"],"Magdalena":["Algarrobo","Aracataca","Ariguaní","Cerro San Antonio","Chibolo","Ciénaga","Concordia","El Banco","El Piñon","El Reten","Fundacion","Guamal","Nueva Granada","Pedraza","Pijiño del Carmen","Pivijay","Plato","Pueblo Viejo","Remolino","Sabanas de San Angel","Salamina","San Sebastian de Buenavista","San Zenon","Santa Ana","Santa Barbara de Pinto","Santa Marta","Sitionuevo","Tenerife","Zapayan","Zona Bananera"],"Meta":["Acacias","Barranca de Upia","Cabuyaro","Castilla la Nueva","Cumaral","El Calvario","El Castillo","El Dorado","Fuente de Oro","Granada","Guamal","La Macarena","La Uribe","Lejanías","Mapiripan","Mesetas","Puerto Concordia","Puerto Gaitán","Puerto Lleras","Puerto Lopez","Puerto Rico","Restrepo","San Carlos Guaroa","San Juan de Arama","San Juanito","San Luis de Cubarral","San Martín","Villavicencio","Vista Hermosa"],"Nariño":["Alban","Aldana","Ancuya","Arboleda","Barbacoas","Belen","Buesaco","Chachagui","Colon","Consaca","Contadero","Cuaspud","Cumbal","Cumbitara","Córdoba","El Charco","El Peñol","El Rosario","El Tablon de Gomez","El Tambo","Francisco Pizarro","Funes","Guachucal","Guaitarilla","Gualmatan","Iles","Imues","Ipiales","La Cruz","La Florida","La Llanada","La Tola","La Union","Leiva","Linares","Los Andes","Magui","Mallama","Mosquera","Nariño","Olaya Herrera","Ospina","Pasto","Policarpa","Potosí","Providencia","Puerres","Pupiales","Ricaurte","Roberto Payan","Samaniego","San Bernardo","San Lorenzo","San Pablo","San Pedro de Cartago","Sandoná","Santa Barbara","Santa Cruz","Sapuyes","Taminango","Tangua","Tumaco","Tuquerres","Yacuanquer"],"Norte de Santander":["Abrego","Arboledas","Bochalema","Bucarasica","Cachirá","Chinácota","Chitagá","Convención","Cucutilla","Cácota","Cúcuta","Durania","El Carmen","El Tarra","El Zulia","Gramalote","Hacarí","Herrán","La Esperanza","La Playa","Labateca","Los Patios","Lourdes","Mutiscua","Ocaña","Pamplona","Pamplonita","Puerto Santander","Ragonvalia","Salazar","San Calixto","San Cayetano","Santiago","Sardinata","Silos","Teorama","Tibú","Toledo","Villa Caro","Villa del Rosario"],"Putumayo":["Colón","Mocoa","Orito","Puerto Asis","Puerto Caicedo","Puerto Guzman","Puerto Leguizamo","San Francisco","San Miguel","Santiago","Sibundoy","Valle del Guamuez","Villa Garzon"],"Quindío":["Armenia","Buenavista","Calarca","Circasia","Córdoba","Filandia","Genova","La Tebaida","Montengro","Pijao","Quimbaya","Salento"],"Risaralda":["Apía","Balboa","Belén de Umbría","Dosquebradas","Guática","La Celia","La Virginia","Marsella","Mistrató","Pereira","Pueblo Rico","Quinchia","Santa Rosa de Cabal","Santuario"],"San Andrés y Providencia":["Providencia y Santa Catalina","San Andrés"],"Santander":["Aguada","Albania","Aratoca","Barbosa","Barichara","Barrancabermeja","Betulia","Bolívar","Bucaramanga","Cabrera","California","Capitanejo","Carcasí","Cepitá","Cerrito","Charalá","Charta","Chima","Chipatá","Cimitarra","Concepción","Confines","Contratación","Coromoro","Curití","El Carmen de Chucurí","El Guacamayo","El Peñón","El Playón","Encino","Enciso","Floridablanca","Florián","Galán","Gambita","Girón","Guaca","Guadalupe","Guapotá","Guavatá","Guepsa","Hato","Jesús María","Jordán","La Belleza","La Paz","Landázuri","Lebríja","Los Santos","Macaravita","Matanza","Mogotes","Molagavita","Málaga","Ocamonte","Oiba","Onzaga","Palmar","Palmas del Socorro","Piedecuesta","Pinchote","Puente Nacional","Puerto Parra","Puerto Wilches","Páramo","Rionegro","Sabana de Torres","San Andrés","San Benito","San Gil","San Joaquín","San José de Miranda","San Miguel","San Vicente de Chucurí","Santa Bárbara","Santa Helena del Opón","Simacota","Socorro","Suaita","Sucre","Surata","Tona","Valle de San José","Vetas","Villanueva","Vélez","Zapatoca"],"Sucre":["Buenavista","Caimito","Chalán","Coloso","Corozal","Coveñas","El Roble","Galeras","Guaranda","La Unión","Los Palmitos","Majagual","Morroa","Ovejas","Palmito","Sampués","San Benito Abad","San Juan Betulia","San Marcos","San Onofre","San Pedro","Santiago de Tolú","Sincelejo","Sincé","Sucre","Tolú Viejo"],"Tolima":["Alpujarra","Alvarado","Ambalema","Anzoátegui","Armero","Ataco","Cajamarca","Carmen de Apicalá","Casabianca","Chaparral","Coello","Coyaima","Cunday","Dolores","Espinal","Falan","Flandes","Fresno","Guamo","Herveo","Honda","Ibague","Icononzo","Lerida","Libano","Mariquita","Melgar","Murillo","Natagaima","Ortega","Palocabildo","Piedras","Planadas","Prado","Purificación","Rioblanco","Roncesvalles","Rovira","Saldaña","San Antonio","San Luis","Santa Isabel","Suárez","Valle de San Juan","Venadillo","Villahermosa","Villarrica"],"Valle del Cauca":["Alcala","Andalucía","Ansermanuevo","Argelia","Bolívar","Buenaventura","Buga","Bugalagrande","Caicedonia","Cali","Calima","Candelaria","Cartago","Dagua","El Cairo","El Cerrito","El Dovio","El Águila","Florida","Ginebra","Guacarí","Jamundí","La Cumbre","La Unión","La Victoria","Obando","Palmira","Pradera","Restrepo","Riofrio","Roldanillo","San Pedro","Sevilla","Toro","Trujillo","Tuluá","Ulloa","Versalles","Vijes","Yotoco","Yumbo","Zarzal"],"Vaupés":["Caruru","Mitú","Pacoa","Papunahua","Taraira","Yavaraté"],"Vichada":["Cumaribo","La Primavera","Puerto Carreño","Santa Rosalía"]};
+$('ciu').innerHTML+=Object.entries(DEP_CIU).flatMap(([d,cs])=>cs.map(c=>`<option>${d} - ${c}</option>`)).join('');
 const SUBS={garantia:["Costura","Tela o desgaste","Color o destiñe","Cremallera o botón","Horma","Otro"],
 cambio:["Talla","Color","Otro producto"],devolucion:["No me gustó","Derecho de retracto","Otro"],
 envio:["No ha llegado","Llegó tarde","Llegó dañado","Llegó incompleto","Producto equivocado"],
@@ -257,55 +264,57 @@ cobro:["Doble cobro","Valor diferente","Reversión pendiente","QUAC"],
 tienda:["Trato del asesor","Tiempo de espera","No aceptaron cambio","Otro"],
 precio:["Precio diferente al publicado","Promoción no aplicada","Otro"],otro:["Otro"]};
 const TIENDAS={"Bogotá":["CC Andino","CC Unicentro","CC Gran Estación"],"Bucaramanga":["CC Cacique","CC Caracolí","CC Megamall"],"Medellín":["CC Santafé","CC Oviedo"],"Cali":["CC Chipichape","CC Unicentro Cali"]};
-const CIUDADES={"Santander":["Bucaramanga","Floridablanca","Girón","Piedecuesta","Barrancabermeja"],"Cundinamarca":["Bogotá","Soacha","Chía","Zipaquirá"],"Antioquia":["Medellín","Envigado","Bello","Itagüí"],"Valle del Cauca":["Cali","Palmira","Buenaventura","Tuluá"]};
-function ciudadesDep(){const d=$('dep').value;$('ciu').innerHTML='<option value="">Seleccione una ciudad</option>'+(CIUDADES[d]||[]).map(c=>`<option>${d} - ${c}</option>`).join('');}
 const NEEDS_DOC=["garantia","cambio","devolucion","envio","cobro"];
 const NEEDS_PROD=["garantia","cambio","devolucion"];
-let cur=0;
-function go(n){cur=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
  document.querySelectorAll('#prog div').forEach((d,i)=>d.classList.toggle('on',i<=Math.min(n,4)));
- $('plabel').textContent=n<5?`Paso ${n} de 4`:'';$('prog').style.display=n<5?'flex':'none';
- if(n===2)setupDoc();if(n===3)setupProd();window.scrollTo(0,0);}
-function subm(){const m=$('motivo').value;$('sub').innerHTML='<option value="">Seleccione una opción</option>'+(SUBS[m]||[]).map(s=>`<option>${s}</option>`).join('');}
+ $('plabel').textContent=n>0&&n<5?`Paso ${n} de 4`:'';$('prog').style.display=n<5?'flex':'none';
+ if(n===3)setupDoc();if(n===4)setupProd();window.scrollTo(0,0);}
+function subm(){$('sub').innerHTML='<option value="">Seleccione una opción</option>'+(SUBS[$('motivo').value]||[]).map(s=>`<option>${s}</option>`).join('');}
 function tiendas(){$('tienda').innerHTML='<option value="">Seleccione una tienda</option>'+(TIENDAS[$('ciudad').value]||[]).map(s=>`<option>${s}</option>`).join('');}
 function canal(){const c=document.querySelector('[name=canal]:checked')?.value;$('tiendaRow').classList.toggle('hide',c!=='fisica');setupDoc();}
-function setupDoc(){const c=document.querySelector('[name=canal]:checked')?.value,m=$('motivo').value;
- const req=NEEDS_DOC.includes(m);$('docReq').style.display=req?'':'none';
+function setupDoc(){const c=document.querySelector('[name=canal]:checked')?.value,m=$('motivo').value,req=NEEDS_DOC.includes(m);
+ $('docReq').style.display=req?'':'none';
  $('docLabel').firstChild.textContent=c==='web'?'N.º de pedido ':c==='fisica'?'N.º de factura ':'N.º de factura / pedido ';
  $('doc').placeholder=c==='web'?'Ej: 100023456':'Ej: FE-123456';
  $('docHint').textContent=req?'Obligatorio para este motivo':'Opcional para este motivo';
  $('cobroRow').classList.toggle('hide',m!=='cobro');}
-function setupProd(){const m=$('motivo').value;$('prodBox').classList.toggle('hide',!NEEDS_PROD.includes(m));$('envioBox').classList.toggle('hide',m!=='envio');
- const adj=NEEDS_PROD.includes(m);$('adjReq').style.display=adj?'':'none';$('adjHint').textContent=adj?'Mínimo 2 fotos: prenda completa y defecto/etiqueta · JPG, PNG o PDF · máx. 5 MB c/u':'Opcional · JPG, PNG o PDF · máx. 5 MB c/u';}
+function setupProd(){const m=$('motivo').value,adj=NEEDS_PROD.includes(m);$('prodBox').classList.toggle('hide',!adj);$('envioBox').classList.toggle('hide',m!=='envio');
+}
+const MAX_MB=5,EXT=/\.(jpe?g|png|pdf)$/i;
+function chkAdj(){const bad=[...$('adj').files].filter(f=>f.size>MAX_MB*1024*1024||!EXT.test(f.name));
+ $('adjErr').innerHTML=bad.map(f=>!EXT.test(f.name)?`"${f.name}" no es un formato permitido`:`"${f.name}" pesa ${(f.size/1048576).toFixed(1)} MB y supera el máximo de ${MAX_MB} MB`).join('<br>');
+ $('adjErr').classList.toggle('on',bad.length>0);$('adj').classList.toggle('err',bad.length>0);return bad.length===0;}
 function cnt(){$('cnt').textContent=$('desc').value.trim().length+' / 50 caracteres mínimo';}
 function err(el,on){el.classList.toggle('err',on);const m=el.closest('.f')?.querySelector('.emsg');if(m)m.classList.toggle('on',on);return !on;}
-function clr(el){err(el,false);$('blockMsg').classList.remove('on');}
 function msg(id,on){$(id).classList.toggle('on',on);return !on;}
 function next(s){let ok=true;const v=e=>{ok=err(e,!e.value.trim())&&ok;};
- if(s===1){['tipo','motivo','sub'].forEach(i=>v($(i)));}
- if(s===2){const c=document.querySelector('[name=canal]:checked');ok=msg('canalErr',!c)&&ok;
-  if(c&&c.value==='fisica'){v($('ciudad'));v($('tienda'));}
-  const m=$('motivo').value,d=$('doc').value.trim();
-  if(NEEDS_DOC.includes(m)){const bad=!/^[A-Za-z0-9-]{6,}$/.test(d);err($('doc'),bad);$('blockMsg').classList.toggle('on',bad);if(bad)ok=false;}
-  v($('fecha'));if(m==='cobro'){v($('pago'));v($('valor'));}}
- if(s===3){const m=$('motivo').value;
-  if(NEEDS_PROD.includes(m)){['ref','und','talla','color'].forEach(i=>v($(i)));ok=msg('usadoErr',!document.querySelector('[name=usado]:checked'))&&ok;
-   const n=$('adj').files.length;ok=msg('adjErr',n<2)&&ok;$('adj').classList.toggle('err',n<2);}
-  if(m==='envio')v($('guia'));
-  ok=err($('desc'),$('desc').value.trim().length<50)&&ok;v($('sol'));v($('antes'));if($('antes').value==='si')v($('tkAnt'));}
- if(s===4){document.querySelectorAll('[data-r4]').forEach(v);
+ if(s===1){document.querySelectorAll('[data-r1]').forEach(v);
   if($('mail').value&&!/^\S+@\S+\.\S+$/.test($('mail').value)){err($('mail'),true);ok=false;}
   if($('mail2').value&&$('mail2').value.trim().toLowerCase()!==$('mail').value.trim().toLowerCase()){err($('mail2'),true);ok=false;}
-  if($('cel').value&&!/^3\d{9}$/.test($('cel').value)){err($('cel'),true);ok=false;}
-  ok=msg('medioErr',!document.querySelector('[name=medio]:checked'))&&ok;
+  const ind=$('ind').value,cel=$('cel').value.trim();
+  const celOk=ind&&(ind==='+57'?/^3\d{9}$/.test(cel):/^\d{7,12}$/.test(cel));
+  $('ind').classList.toggle('err',!ind);$('cel').classList.toggle('err',!celOk);msg('celErr',!celOk);if(!celOk)ok=false;
+  const c2=$('cel2').value.trim(),c2bad=!c2||c2!==cel;$('cel2').classList.toggle('err',c2bad);msg('cel2Err',c2bad);if(c2bad)ok=false;}
+ if(s===2){['tipo','motivo','sub'].forEach(i=>v($(i)));}
+ if(s===3){const c=document.querySelector('[name=canal]:checked');ok=msg('canalErr',!c)&&ok;
+  if(c&&c.value==='fisica'){v($('ciudad'));v($('tienda'));}
+  const m=$('motivo').value;
+  if(NEEDS_DOC.includes(m)){const bad=!/^[A-Za-z0-9-]{6,}$/.test($('doc').value.trim());err($('doc'),bad);$('blockMsg').classList.toggle('on',bad);if(bad)ok=false;}
+  v($('fecha'));if(m==='cobro'){v($('pago'));v($('valor'));}}
+ if(s===4){const m=$('motivo').value;
+  if(NEEDS_PROD.includes(m)){['ref','und','talla','color'].forEach(i=>v($(i)));ok=msg('usadoErr',!document.querySelector('[name=usado]:checked'))&&ok;}
+  if(m==='envio')v($('guia'));
+  if(!chkAdj())ok=false;
+  ok=err($('desc'),$('desc').value.trim().length<50)&&ok;v($('sol'));v($('antes'));if($('antes').value==='si')v($('tkAnt'));
   ok=msg('polErr',!$('pol').checked)&&ok;ok=msg('capErr',!$('cap').checked)&&ok;
-  if(ok)confirmar();return;}
+  if(ok){confirmar();return;}}
  if(ok)go(s+1);else document.querySelector('.err,.emsg.on')?.scrollIntoView({behavior:'smooth',block:'center'});}
 function confirmar(){const t='DRK-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*99999)).padStart(5,'0');$('tk').textContent=t;
  const sel=id=>$(id).options[$(id).selectedIndex]?.text||'—';
- $('sum').innerHTML=`<b>Nombre:</b>${[$('nom').value,$('nom2').value,$('ape').value,$('ape2').value].filter(Boolean).join(' ')}<br><b>Ciudad:</b>${$('ciu').value}<br><b>Tipo:</b>${sel('tipo')}<br><b>Motivo:</b>${sel('motivo')}<br><b>Submotivo:</b>${sel('sub')}<br><b>Canal:</b>${document.querySelector('[name=canal]:checked').parentElement.textContent}<br><b>Factura / pedido:</b>${$('doc').value||'—'}<br><b>Solución esperada:</b>${sel('sol')}<br><b>Respuesta por:</b>${document.querySelector('[name=medio]:checked').value}`;
+ $('sum').innerHTML=`<b>Nombre:</b>${[$('nom').value,$('nom2').value,$('ape').value,$('ape2').value].filter(Boolean).join(' ')}<br><b>Ciudad:</b>${$('ciu').value}<br><b>Celular:</b>${$('ind').value} ${$('cel').value}<br><b>Tipo:</b>${sel('tipo')}<br><b>Motivo:</b>${sel('motivo')}<br><b>Submotivo:</b>${sel('sub')}<br><b>Canal:</b>${document.querySelector('[name=canal]:checked').parentElement.textContent}<br><b>Factura / pedido:</b>${$('doc').value||'—'}<br><b>Solución esperada:</b>${sel('sol')}`;
  go(5);}
-document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{e.classList.remove('err');const m=e.closest('.f')?.querySelector('.emsg');if(m)m.classList.remove('on');}));
+document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{e.classList.remove('err');const m=e.closest('.f')?.querySelector('.emsg');if(m)m.classList.remove('on');if(e.id==='doc')$('blockMsg').classList.remove('on');}));
 go(0);
 </script>
 </body>
