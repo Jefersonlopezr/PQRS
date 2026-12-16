@@ -75,7 +75,7 @@ footer a.hl{color:#fff;text-decoration:underline}
   <div class="icons"><span>Buscar</span><span>Cuenta</span><span>Bolsa (0)</span></div>
 </header>
 
-<main>
+<main autocomplete="off">
 <h1>Radica tu PQRS</h1>
 <p class="sub">Te responderemos en máximo 15 días hábiles conforme a la Ley 1480 de 2011 y el Decreto 1074 de 2015.</p>
 
@@ -315,6 +315,11 @@ function confirmar(){const t='DRK-'+new Date().getFullYear()+'-'+String(Math.flo
  $('sum').innerHTML=`<b>Nombre:</b>${[$('nom').value,$('nom2').value,$('ape').value,$('ape2').value].filter(Boolean).join(' ')}<br><b>Ciudad:</b>${$('ciu').value}<br><b>Celular:</b>${$('ind').value} ${$('cel').value}<br><b>Tipo:</b>${sel('tipo')}<br><b>Motivo:</b>${sel('motivo')}<br><b>Submotivo:</b>${sel('sub')}<br><b>Canal:</b>${document.querySelector('[name=canal]:checked').parentElement.textContent}<br><b>Factura / pedido:</b>${$('doc').value||'—'}<br><b>Solución esperada:</b>${sel('sol')}`;
  go(5);}
 document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{e.classList.remove('err');const m=e.closest('.f')?.querySelector('.emsg');if(m)m.classList.remove('on');if(e.id==='doc')$('blockMsg').classList.remove('on');}));
+document.querySelectorAll('main input:not([type=radio]):not([type=checkbox]):not([type=file]),main select,main textarea').forEach((e,i)=>{
+ e.setAttribute('autocomplete','nope-'+i+'-'+Math.random().toString(36).slice(2,7));
+ e.setAttribute('autocorrect','off');e.setAttribute('autocapitalize','off');e.setAttribute('spellcheck','false');
+ if(e.tagName==='INPUT'){e.readOnly=true;e.addEventListener('focus',()=>{e.readOnly=false;},{once:true});}
+});
 go(0);
 </script>
 </body>
